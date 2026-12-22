@@ -4,4 +4,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="İade kontrol">
 <link rel="apple-touch-icon" sizes="180x180" href="simge-180.png"><link rel="icon" type="image/png" sizes="192x192" href="simge-192.png"><link rel="manifest" href="manifest.webmanifest">
 <style>html,body{height:100%;margin:0;background:#12100a;overflow:hidden}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style>
-</head><body><iframe src="https://script.google.com/macros/s/AKfycbyTrAdxlWlCPemsRPvGnP34bgqi6Bv0hw2hJH_kCBUX3jpHgsG6H5FlCkI1u5_le34/exec" title="İade kontrol" allow="camera; clipboard-write; fullscreen"></iframe></body></html>
+</head><body><iframe src="https://script.google.com/macros/s/AKfycbyTrAdxlWlCPemsRPvGnP34bgqi6Bv0hw2hJH_kCBUX3jpHgsG6H5FlCkI1u5_le34/exec" title="İade kontrol" allow="camera; clipboard-write; fullscreen"></iframe><script>
+// Oturumu bu sayfa hatırlar. Yalnızca içindeki uygulamanın iletisi kabul edilir.
+addEventListener('message', e => {
+  if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin) || !e.data || !e.data.iade) return;
+  const f = document.querySelector('iframe').contentWindow; let w = e.source; while (w && w !== f && w !== w.parent) w = w.parent; if (w !== f) return;
+  try {
+    if (e.data.iade === 'koy') localStorage.setItem('iade', JSON.stringify({ jeton: e.data.jeton || null, ad: e.data.ad || null }));
+    if (e.data.iade === 'al') e.source.postMessage({ iade: 'al', ...JSON.parse(localStorage.getItem('iade') || '{}') }, e.origin);
+  } catch (x) { console.warn(x) }
+});
+</script></body></html>
